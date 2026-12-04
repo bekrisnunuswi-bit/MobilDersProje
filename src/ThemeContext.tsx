@@ -24,11 +24,14 @@ const THEME_KEY = '@b211210567/theme';
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const systemMode = useColorScheme();
   const [mode, setMode] = useState<ThemeMode>(systemMode === 'dark' ? 'dark' : 'light');
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    AsyncStorage.getItem(THEME_KEY).then((saved) => {
-      if (saved === 'light' || saved === 'dark') setMode(saved);
-    });
+    AsyncStorage.getItem(THEME_KEY)
+      .then((saved) => {
+        if (saved === 'light' || saved === 'dark') setMode(saved);
+      })
+      .finally(() => setReady(true));
   }, []);
 
   const toggleTheme = () => {
@@ -62,6 +65,9 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
           },
     [mode],
   );
+
+  // Kayıtlı tema okunmadan ekran çizilmez; yoksa açılışta bir an yanlış tema görünür.
+  if (!ready) return null;
 
   return (
     <ThemeContext.Provider value={{ mode, toggleTheme, colors }}>
