@@ -15,6 +15,9 @@ export default function DetailScreen() {
   const { colors } = useTheme();
   const { isSaved, toggleSaved } = useSaved();
   const saved = isSaved(event.id);
+  // API'deki title alt çizgili gelir (Ör. "Ay_Yılı"); okunur hâli titles.normalized alanında.
+  const title =
+    event.page?.titles?.normalized ?? event.page?.title?.replace(/_/g, ' ') ?? 'Tarihte Bugün';
 
   return (
     <ScrollView style={[styles.container, { backgroundColor: colors.background }]}>
@@ -29,7 +32,7 @@ export default function DetailScreen() {
           </TouchableOpacity>
         </View>
         <Text style={[styles.title, { color: colors.text }]}>
-          {event.page?.title ?? 'Tarihte Bugün'}
+          {title}
         </Text>
         <Text style={[styles.text, { color: colors.text }]}>{event.text}</Text>
         {event.page?.extract ? (

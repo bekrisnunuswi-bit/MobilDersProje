@@ -1,5 +1,8 @@
 export type OnThisDayPage = {
   title: string;
+  titles?: {
+    normalized?: string;
+  };
   extract?: string;
   thumbnail?: {
     source?: string;
