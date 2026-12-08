@@ -7,6 +7,7 @@ import React from 'react';
 import { RootStackParamList, TabParamList } from './src/navigation';
 import { SavedProvider, useSaved } from './src/SavedContext';
 import { ThemeProvider, useTheme } from './src/ThemeContext';
+import AboutScreen from './src/screens/AboutScreen';
 import DetailScreen from './src/screens/DetailScreen';
 import EventsScreen from './src/screens/EventsScreen';
 import SavedScreen from './src/screens/SavedScreen';
@@ -42,6 +43,16 @@ function Tabs() {
           title: 'Kaydedilenler',
           tabBarBadge: saved.length > 0 ? saved.length : undefined,
           tabBarIcon: ({ color, size }) => <Ionicons name="bookmark" size={size} color={color} />,
+        }}
+      />
+      <Tab.Screen
+        name="About"
+        component={AboutScreen}
+        options={{
+          title: 'Hakkında',
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="information-circle" size={size} color={color} />
+          ),
         }}
       />
     </Tab.Navigator>
