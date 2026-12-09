@@ -12,8 +12,11 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getTodayEvents } from '../api';
+import MenuButton from '../MenuButton';
 import { useTheme } from '../ThemeContext';
+import ThemeSwitch from '../ThemeSwitch';
 import { RootStackParamList } from '../navigation';
 import { EventRecord } from '../types';
 
@@ -21,7 +24,8 @@ type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
 export default function EventsScreen() {
   const navigation = useNavigation<Navigation>();
-  const { colors, mode, toggleTheme } = useTheme();
+  const insets = useSafeAreaInsets();
+  const { colors } = useTheme();
   const [events, setEvents] = useState<EventRecord[]>([]);
   const [query, setQuery] = useState('');
   const [loading, setLoading] = useState(true);
@@ -85,20 +89,20 @@ export default function EventsScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        <View>
-          <Text style={[styles.title, { color: colors.text }]}>Tarihte Bugün</Text>
-          <Text style={[styles.subtitle, { color: colors.muted }]}>
-            {filtered.length} {filtered.length === 1 ? 'olay' : 'olay'}
-          </Text>
+      <View
+        style={[
+          styles.header,
+          { backgroundColor: colors.surface, borderColor: colors.border, paddingTop: insets.top + 12 },
+        ]}
+      >
+        <View style={styles.headerLeft}>
+          <MenuButton />
+          <View>
+            <Text style={[styles.title, { color: colors.text }]}>Tarihte Bugün</Text>
+            <Text style={[styles.subtitle, { color: colors.muted }]}>{filtered.length} olay</Text>
+          </View>
         </View>
-        <TouchableOpacity
-          accessibilityLabel="Temayı değiştir"
-          onPress={toggleTheme}
-          style={[styles.themeButton, { backgroundColor: colors.background }]}
-        >
-          <Ionicons name={mode === 'dark' ? 'sunny' : 'moon'} size={22} color={colors.primary} />
-        </TouchableOpacity>
+        <ThemeSwitch />
       </View>
 
       <View style={[styles.searchBox, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -158,7 +162,6 @@ const styles = StyleSheet.create({
   header: {
     minHeight: 84,
     paddingHorizontal: 16,
-    paddingTop: 12,
     paddingBottom: 10,
     borderBottomWidth: 1,
     flexDirection: 'row',
@@ -167,7 +170,7 @@ const styles = StyleSheet.create({
   },
   title: { fontSize: 24, fontWeight: '800' },
   subtitle: { marginTop: 2, fontSize: 14 },
-  themeButton: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
+  headerLeft: { flexDirection: 'row', alignItems: 'center' },
   searchBox: {
     margin: 12,
     height: 48,

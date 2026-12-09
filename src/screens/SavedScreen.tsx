@@ -3,6 +3,8 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React from 'react';
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import MenuButton from '../MenuButton';
 import { RootStackParamList } from '../navigation';
 import { useSaved } from '../SavedContext';
 import { useTheme } from '../ThemeContext';
@@ -12,6 +14,7 @@ type Navigation = NativeStackNavigationProp<RootStackParamList>;
 
 export default function SavedScreen() {
   const navigation = useNavigation<Navigation>();
+  const insets = useSafeAreaInsets();
   const { saved } = useSaved();
   const { colors } = useTheme();
 
@@ -34,9 +37,17 @@ export default function SavedScreen() {
 
   return (
     <View style={[styles.container, { backgroundColor: colors.background }]}>
-      <View style={[styles.header, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        <Text style={[styles.title, { color: colors.text }]}>Kaydedilenler</Text>
-        <Text style={[styles.count, { color: colors.muted }]}>{saved.length} kayıt</Text>
+      <View
+        style={[
+          styles.header,
+          { backgroundColor: colors.surface, borderColor: colors.border, paddingTop: insets.top + 12 },
+        ]}
+      >
+        <MenuButton />
+        <View>
+          <Text style={[styles.title, { color: colors.text }]}>Kaydedilenler</Text>
+          <Text style={[styles.count, { color: colors.muted }]}>{saved.length} kayıt</Text>
+        </View>
       </View>
       <FlatList
         data={saved}
@@ -56,7 +67,7 @@ export default function SavedScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  header: { height: 84, justifyContent: 'center', paddingHorizontal: 16, borderBottomWidth: 1 },
+  header: { minHeight: 84, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingBottom: 10, borderBottomWidth: 1 },
   title: { fontSize: 24, fontWeight: '800' },
   count: { marginTop: 2 },
   list: { padding: 12, flexGrow: 1 },
