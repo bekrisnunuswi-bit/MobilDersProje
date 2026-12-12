@@ -58,9 +58,9 @@ const styles = StyleSheet.create({
   content: { margin: 12, borderRadius: 16, padding: 16 },
   yearRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   year: { fontSize: 18, fontWeight: '800' },
-  title: { fontSize: 26, fontWeight: '800', marginTop: 8, marginBottom: 12 },
-  text: { fontSize: 17, lineHeight: 25 },
-  extract: { marginTop: 16, fontSize: 15, lineHeight: 23 },
+  title: { fontSize: 22, fontWeight: '800', marginTop: 8, marginBottom: 12 },
+  text: { fontSize: 15, lineHeight: 22 },
+  extract: { marginTop: 12, fontSize: 13, lineHeight: 19 },
   saveButton: {
     height: 52,
     borderRadius: 12,
