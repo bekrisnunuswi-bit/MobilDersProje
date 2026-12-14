@@ -43,4 +43,4 @@ npx eas-cli build -p android --profile preview
 
 ## Ekran Kaydı
 
-Üç ekranı gösteren kayıt (en fazla 1 dakika): _eklenecek_
+Üç ekranı gösteren kayıt (40 saniye): [docs/ekran-kaydi.mp4](docs/ekran-kaydi.mp4)
